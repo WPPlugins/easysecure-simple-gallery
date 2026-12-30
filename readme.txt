@@ -2,9 +2,9 @@
 Contributors: imminentsoftware
 Tags: gallery, masonry, grid, images, lightbox
 Requires at least: 6.0
-Tested up to: 6.9.4
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,8 +137,23 @@ Yes. The image background color option in gallery settings lets you add a colore
 Currently the plugin supports image galleries only. Video support may be added in a future update.
 
 == Changelog ==
+
+= 1.0.1 =
+* Tested up to WordPress 7.1
+* Style and script files now use the plugin version, so browsers load the latest files after an update
+* Improved the way the gallery's custom styles are printed on the page
+* Improved documentation and readme
+
 = 1.0 =
-- Initial release
-- Grid, Masonry and List layouts
-- Lightbox support
-- Responsive settings
+* Initial release
+* Grid, Masonry and List layouts
+* Lightbox support
+* Responsive settings
+
+== Upgrade Notice ==
+
+= 1.0.1 =
+Compatibility update for WordPress 7.1 with small improvements and updated documentation.
+
+= 1.0 =
+Initial release of EasySecure Simple Gallery.

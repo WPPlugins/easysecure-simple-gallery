@@ -2,7 +2,7 @@
 /*
 Plugin Name: EasySecure Simple Gallery
 Description: Custom Gallery Plugin with Responsive Grid, Masonry & List Layouts
-Version: 1.0
+Version: 1.0.1
 Author: imminentsoftware
 Text Domain: easysecure-simple-gallery
 Requires at least: 6.0
@@ -13,6 +13,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 if (!defined('ABSPATH')) exit;
 
+define('EASYSIGA_VERSION', '1.0.1');
 define('EASYSIGA_PLUGIN_PATH', plugin_dir_path(__FILE__));
 define('EASYSIGA_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -46,9 +47,9 @@ add_action('admin_enqueue_scripts', function($hook){
 
             wp_enqueue_media();
 
-            wp_enqueue_style('easysiga-admin', EASYSIGA_PLUGIN_URL.'assets/admin.css', [], '1.0');
+            wp_enqueue_style('easysiga-admin', EASYSIGA_PLUGIN_URL.'assets/admin.css', [], EASYSIGA_VERSION);
 
-            wp_enqueue_script('easysiga-admin-js', EASYSIGA_PLUGIN_URL.'assets/admin.js', ['jquery'], '1.0', true);
+            wp_enqueue_script('easysiga-admin-js', EASYSIGA_PLUGIN_URL.'assets/admin.js', ['jquery'], EASYSIGA_VERSION, true);
 
             wp_localize_script('easysiga-admin-js', 'easysiga_i18n', [
                 'title' => __('Select Images', 'easysecure-simple-gallery'),
@@ -61,9 +62,9 @@ add_action('admin_enqueue_scripts', function($hook){
 /* Frontend Assets */
 add_action('wp_enqueue_scripts', function(){
 
-    wp_enqueue_style('easysiga-frontend-css', EASYSIGA_PLUGIN_URL.'assets/frontend.css', [], '1.0');
+    wp_enqueue_style('easysiga-frontend-css', EASYSIGA_PLUGIN_URL.'assets/frontend.css', [], EASYSIGA_VERSION);
 
-    wp_enqueue_script('easysiga-frontend-js', EASYSIGA_PLUGIN_URL.'assets/frontend.js', [], '1.0', true);
+    wp_enqueue_script('easysiga-frontend-js', EASYSIGA_PLUGIN_URL.'assets/frontend.js', [], EASYSIGA_VERSION, true);
 });
 
 /* Dynamic CSS */
@@ -74,7 +75,7 @@ add_action('wp_enqueue_scripts', function(){
     if (!empty($easysiga_dynamic_css)) {
         wp_add_inline_style(
             'easysiga-frontend-css',
-            wp_kses($easysiga_dynamic_css, [])
+            wp_strip_all_tags($easysiga_dynamic_css)
         );
     }
 
